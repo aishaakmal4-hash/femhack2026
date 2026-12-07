@@ -1,0 +1,2 @@
+booking_id,customer_name,service,quantity,unit_price,estimated_total,created_at
+BK-8C7D9FB5,mareen,Home Cleaning,1,500.00,500.00,2026-12-07T20:31:49+00:00
