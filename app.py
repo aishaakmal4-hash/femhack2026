@@ -128,11 +128,219 @@ section[data-testid="stSidebar"] .block-container { padding-top:1.5rem; }
 .stButton > button:focus-visible, .stFormSubmitButton > button:focus-visible {
     outline:3px solid rgba(249,115,22,.45) !important; outline-offset:2px;
 }
-.stTextInput input, .stNumberInput input, .stSelectbox div[data-baseweb="select"] > div {
-    border-radius:12px !important; min-height:2.8rem; background:#fff !important;
+/* Readable form text in both light and dark Streamlit themes. */
+.stTextInput input,
+.stTextArea textarea,
+.stNumberInput input,
+.stNumberInput input[type="number"],
+.stSelectbox input,
+.stSelectbox div[data-baseweb="select"] > div,
+.stSelectbox div[data-baseweb="select"] div[value],
+.stDateInput input,
+.stTimeInput input,
+.stTimeInput [data-testid="stTimeInputTimeDisplay"],
+[data-testid="stTextInput"] input,
+[data-testid="stTextArea"] textarea,
+[data-testid="stNumberInputField"],
+[data-testid="stDateInputField"],
+[data-testid="stTimeInputTimeDisplay"],
+[data-baseweb="input"] input,
+[data-baseweb="base-input"] input,
+[data-baseweb="textarea"] textarea,
+[data-baseweb="select"] input,
+[data-baseweb="select"] div[value],
+input[type="text"],
+input[type="number"],
+input[type="search"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+textarea,
+select {
+    color: var(--sa-ink, #13251D) !important;
+    -webkit-text-fill-color: var(--sa-ink, #13251D) !important;
+    caret-color: var(--sa-ink, #13251D) !important;
+    opacity: 1 !important;
+    color-scheme: light;
 }
-.stTextInput label, .stNumberInput label, .stSelectbox label { font-weight:700 !important; }
-.stTextInput input::placeholder { color:#8A9A91; }
+
+/* Keep every form field on a readable light background. */
+.stTextInput input,
+.stTextArea textarea,
+.stTextArea [data-baseweb="textarea"],
+.stTextArea [data-baseweb="base-input"],
+.stNumberInput input,
+.stNumberInput [data-baseweb="input"],
+.stNumberInput [data-baseweb="base-input"],
+.stSelectbox div[data-baseweb="select"],
+.stSelectbox div[data-baseweb="select"] > div,
+.stSelectbox div[data-baseweb="select"] div[value],
+.stDateInput [data-baseweb="input"],
+.stDateInput [data-baseweb="base-input"],
+.stDateInput [data-baseweb="input"] > div,
+.stDateInput [data-baseweb="base-input"] > div,
+.stDateInput input,
+.stTimeInput [data-baseweb="select"],
+.stTimeInput [data-baseweb="select"] > div,
+.stTimeInput [data-testid="stTimeInputTimeDisplay"],
+.stTimeInput input,
+input[type="text"],
+input[type="number"],
+input[type="search"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+textarea,
+select {
+    background-color: var(--sa-white, #FFFFFF) !important;
+    color-scheme: light;
+}
+
+.stTextArea textarea { background: var(--sa-white, #FFFFFF) !important; }
+
+/* Placeholders must remain readable on white fields. */
+.stTextInput input::placeholder,
+.stTextArea textarea::placeholder,
+.stNumberInput input::placeholder,
+.stDateInput input::placeholder,
+.stTimeInput input::placeholder,
+.stSelectbox input::placeholder,
+[data-baseweb="input"] input::placeholder,
+[data-baseweb="base-input"] input::placeholder,
+[data-baseweb="textarea"] textarea::placeholder,
+[data-baseweb="select"] input::placeholder,
+input::placeholder,
+textarea::placeholder,
+input::-webkit-input-placeholder,
+textarea::-webkit-input-placeholder {
+    color: var(--sa-muted, #5D6D64) !important;
+    -webkit-text-fill-color: var(--sa-muted, #5D6D64) !important;
+    opacity: 1 !important;
+}
+input::-moz-placeholder,
+textarea::-moz-placeholder {
+    color: var(--sa-muted, #5D6D64) !important;
+    opacity: 1 !important;
+}
+input::-ms-input-placeholder,
+textarea::-ms-input-placeholder,
+input:-ms-input-placeholder,
+textarea:-ms-input-placeholder {
+    color: var(--sa-muted, #5D6D64) !important;
+    opacity: 1 !important;
+}
+
+/* Labels + checkbox/radio text remain dark on the app background. */
+.stTextInput label,
+.stTextInput label *,
+.stTextArea label,
+.stTextArea label *,
+.stNumberInput label,
+.stNumberInput label *,
+.stSelectbox label,
+.stSelectbox label *,
+.stDateInput label,
+.stDateInput label *,
+.stTimeInput label,
+.stTimeInput label *,
+.stCheckbox label,
+.stCheckbox label *,
+.stRadio label,
+.stRadio label *,
+[data-testid="stWidgetLabel"],
+[data-testid="stWidgetLabel"] * {
+    color: var(--sa-ink, #13251D) !important;
+    -webkit-text-fill-color: var(--sa-ink, #13251D) !important;
+    opacity: 1 !important;
+}
+
+/* Dropdown menus: light surface + dark readable options. */
+div[data-baseweb="popover"] [data-baseweb="menu"],
+div[data-baseweb="popover"] [role="listbox"],
+[data-baseweb="menu"],
+ul[data-baseweb="menu"],
+[data-testid="stSelectboxVirtualDropdown"],
+[data-testid="stTimeInputVirtualDropdown"],
+[data-testid="stMultiSelectVirtualDropdown"] {
+    background-color: var(--sa-white, #FFFFFF) !important;
+    color: var(--sa-ink, #13251D) !important;
+    -webkit-text-fill-color: var(--sa-ink, #13251D) !important;
+    opacity: 1 !important;
+    color-scheme: light;
+}
+[data-baseweb="menu"] li,
+[data-baseweb="menu"] li *,
+[role="option"],
+[role="option"] *,
+li[role="option"],
+li[role="option"] * {
+    color: var(--sa-ink, #13251D) !important;
+    -webkit-text-fill-color: var(--sa-ink, #13251D) !important;
+    opacity: 1 !important;
+}
+[data-baseweb="menu"] li[role="option"][aria-selected="true"],
+[data-baseweb="menu"] li[role="option"][aria-selected="true"] *,
+[role="option"][aria-selected="true"],
+[role="option"][aria-selected="true"] * {
+    color: var(--sa-ink, #13251D) !important;
+    -webkit-text-fill-color: var(--sa-ink, #13251D) !important;
+}
+[data-baseweb="menu"] li[role="option"][aria-selected="true"],
+[role="option"][aria-selected="true"] {
+    background-color: var(--sa-green-light, #E6F4EA) !important;
+}
+
+/* Date + time controls. */
+[data-baseweb="calendar"],
+[data-baseweb="calendar"] [role="gridcell"],
+[data-baseweb="calendar"] [role="gridcell"] *,
+[data-baseweb="calendar"] [role="button"],
+[data-baseweb="calendar"] [role="button"] *,
+[data-baseweb="calendar"] button,
+[data-baseweb="calendar"] button *,
+[data-baseweb="calendar"] [alt],
+[data-baseweb="calendar"] [alt] * {
+    color: var(--sa-ink, #13251D) !important;
+    -webkit-text-fill-color: var(--sa-ink, #13251D) !important;
+    opacity: 1 !important;
+}
+[data-baseweb="calendar"] {
+    background-color: var(--sa-white, #FFFFFF) !important;
+    color-scheme: light;
+}
+[data-baseweb="calendar"] [role="presentation"]:has([alt="Sunday"]) {
+    background-color: var(--sa-white, #FFFFFF) !important;
+}
+[data-baseweb="calendar"] [role="gridcell"][aria-disabled="true"],
+[data-baseweb="calendar"] [role="gridcell"][aria-disabled="true"] *,
+[data-baseweb="calendar"] [aria-disabled="true"],
+[data-baseweb="calendar"] [aria-disabled="true"] *,
+[data-baseweb="calendar"] [disabled],
+[data-baseweb="calendar"] [disabled] * {
+    color: var(--sa-muted, #5D6D64) !important;
+    -webkit-text-fill-color: var(--sa-muted, #5D6D64) !important;
+}
+[data-baseweb="calendar"] svg,
+[data-baseweb="calendar"] svg path,
+[data-baseweb="menu"] svg,
+[data-baseweb="menu"] svg path,
+div[data-baseweb="popover"] svg,
+div[data-baseweb="popover"] svg path {
+    color: var(--sa-ink, #13251D);
+    fill: currentColor !important;
+}
+/* Original field sizing/radius remains intact. */
+.stTextInput input, .stNumberInput input, .stSelectbox div[data-baseweb="select"] > div {
+    border-radius:12px !important; min-height:2.8rem;
+}
+.stTextInput label, .stNumberInput label, .stSelectbox label,
+.stTextArea label, .stDateInput label, .stTimeInput label { font-weight:700 !important; }
 
 /* Hero */
 .sa-hero {
