@@ -525,6 +525,36 @@ div[data-baseweb="popover"] svg path {
 .sa-empty h3 { margin-bottom:.4rem; }
 .sa-empty p { color:var(--sa-muted); max-width:480px; margin:0 auto 1rem; }
 
+/* My Bookings metrics: sharp, high-contrast dark text on the light app background. */
+.stMetric,
+.stMetric *,
+[data-testid="stMetric"],
+[data-testid="stMetric"] *,
+[data-testid="stMetricLabel"],
+[data-testid="stMetricLabel"] *,
+[data-testid="stMetricValue"],
+[data-testid="stMetricValue"] * {
+    color: var(--sa-ink, #13251D) !important;
+    -webkit-text-fill-color: var(--sa-ink, #13251D) !important;
+    opacity: 1 !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    text-shadow: none !important;
+    -webkit-text-stroke: 0 !important;
+    -webkit-text-stroke-width: 0 !important;
+    -webkit-text-stroke-color: var(--sa-ink, #13251D) !important;
+    mix-blend-mode: normal !important;
+    letter-spacing: normal !important;
+    word-spacing: normal !important;
+    text-rendering: optimizeLegibility !important;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    visibility: visible !important;
+    color-scheme: light !important;
+}
+
 /* Footer */
 .sa-footer { margin-top:3rem; padding-top:1.4rem; border-top:1px solid var(--sa-border); color:var(--sa-muted); }
 .sa-footer-grid { display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:1rem; }
