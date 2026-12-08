@@ -136,6 +136,12 @@ section[data-testid="stSidebar"] .block-container { padding-top:1.5rem; }
 .stSelectbox input,
 .stSelectbox div[data-baseweb="select"] > div,
 .stSelectbox div[data-baseweb="select"] div[value],
+.stSelectbox [data-baseweb="select"] [role="combobox"],
+.stMultiSelect input,
+.stMultiSelect [data-baseweb="select"] input,
+.stMultiSelect [data-baseweb="select"] > div,
+.stMultiSelect [data-baseweb="select"] div[value],
+.stMultiSelect [data-baseweb="tag"],
 .stDateInput input,
 .stTimeInput input,
 .stTimeInput [data-testid="stTimeInputTimeDisplay"],
@@ -160,24 +166,49 @@ input[type="time"],
 input[type="datetime-local"],
 textarea,
 select {
-    color: var(--sa-ink, #13251D) !important;
-    -webkit-text-fill-color: var(--sa-ink, #13251D) !important;
-    caret-color: var(--sa-ink, #13251D) !important;
+    color: #1F2937 !important;
+    -webkit-text-fill-color: #1F2937 !important;
+    caret-color: #1F2937 !important;
     opacity: 1 !important;
-    color-scheme: light;
+    filter: none !important;
+    -webkit-filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    text-shadow: none !important;
+    -webkit-text-stroke: 0 !important;
+    mix-blend-mode: normal !important;
+    letter-spacing: normal !important;
+    word-spacing: normal !important;
+    text-rendering: optimizeLegibility !important;
+    -webkit-font-smoothing: subpixel-antialiased !important;
+    -moz-osx-font-smoothing: auto !important;
+    color-scheme: light !important;
 }
 
 /* Keep every form field on a readable light background. */
+[data-testid="stTextInputRootElement"],
+[data-testid="stTextAreaRootElement"],
+[data-testid="stNumberInputContainer"],
+[data-testid="stNumberInput"],
 .stTextInput input,
+.stTextInput [data-baseweb="input"],
+.stTextInput [data-baseweb="base-input"],
 .stTextArea textarea,
 .stTextArea [data-baseweb="textarea"],
 .stTextArea [data-baseweb="base-input"],
+[data-testid="stTextAreaRootElement"],
 .stNumberInput input,
 .stNumberInput [data-baseweb="input"],
 .stNumberInput [data-baseweb="base-input"],
+[data-testid="stNumberInputContainer"],
+[data-testid="stNumberInput"],
+[data-testid="stNumberInputField"],
 .stSelectbox div[data-baseweb="select"],
 .stSelectbox div[data-baseweb="select"] > div,
 .stSelectbox div[data-baseweb="select"] div[value],
+.stMultiSelect [data-baseweb="select"],
+.stMultiSelect [data-baseweb="select"] > div,
+.stMultiSelect [data-baseweb="select"] div[value],
 .stDateInput [data-baseweb="input"],
 .stDateInput [data-baseweb="base-input"],
 .stDateInput [data-baseweb="input"] > div,
@@ -198,11 +229,12 @@ input[type="time"],
 input[type="datetime-local"],
 textarea,
 select {
-    background-color: var(--sa-white, #FFFFFF) !important;
-    color-scheme: light;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+    color-scheme: light !important;
 }
 
-.stTextArea textarea { background: var(--sa-white, #FFFFFF) !important; }
+.stTextArea textarea { background: #FFFFFF !important; }
 
 /* Placeholders must remain readable on white fields. */
 .stTextInput input::placeholder,
@@ -222,17 +254,62 @@ textarea::-webkit-input-placeholder {
     color: var(--sa-muted, #5D6D64) !important;
     -webkit-text-fill-color: var(--sa-muted, #5D6D64) !important;
     opacity: 1 !important;
+    filter: none !important;
+    text-shadow: none !important;
+    -webkit-text-stroke: 0 !important;
+    letter-spacing: normal !important;
+    word-spacing: normal !important;
+    mix-blend-mode: normal !important;
 }
 input::-moz-placeholder,
 textarea::-moz-placeholder {
     color: var(--sa-muted, #5D6D64) !important;
+    -webkit-text-fill-color: var(--sa-muted, #5D6D64) !important;
     opacity: 1 !important;
+    filter: none !important;
+    text-shadow: none !important;
+    letter-spacing: normal !important;
+    word-spacing: normal !important;
 }
 input::-ms-input-placeholder,
 textarea::-ms-input-placeholder,
 input:-ms-input-placeholder,
 textarea:-ms-input-placeholder {
     color: var(--sa-muted, #5D6D64) !important;
+    opacity: 1 !important;
+}
+
+/* Native date/time controls + picker indicators. */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+input[type="date"]::-webkit-inner-spin-button,
+input[type="time"]::-webkit-inner-spin-button,
+input[type="datetime-local"]::-webkit-inner-spin-button {
+    opacity: 1 !important;
+    filter: none !important;
+}
+input[type="date"]::-webkit-datetime-edit,
+input[type="date"]::-webkit-datetime-edit-text,
+input[type="date"]::-webkit-datetime-edit-day-field,
+input[type="date"]::-webkit-datetime-edit-month-field,
+input[type="date"]::-webkit-datetime-edit-year-field,
+input[type="time"]::-webkit-datetime-edit,
+input[type="time"]::-webkit-datetime-edit-text,
+input[type="time"]::-webkit-datetime-edit-hour-field,
+input[type="time"]::-webkit-datetime-edit-minute-field,
+input[type="time"]::-webkit-datetime-edit-ampm-field,
+input[type="time"]::-webkit-datetime-edit-second-field,
+input[type="datetime-local"]::-webkit-datetime-edit,
+input[type="datetime-local"]::-webkit-datetime-edit-text,
+input[type="datetime-local"]::-webkit-datetime-edit-day-field,
+input[type="datetime-local"]::-webkit-datetime-edit-month-field,
+input[type="datetime-local"]::-webkit-datetime-edit-year-field,
+input[type="datetime-local"]::-webkit-datetime-edit-hour-field,
+input[type="datetime-local"]::-webkit-datetime-edit-minute-field,
+input[type="datetime-local"]::-webkit-datetime-edit-ampm-field {
+    color: #1F2937 !important;
+    -webkit-text-fill-color: #1F2937 !important;
     opacity: 1 !important;
 }
 
@@ -245,6 +322,8 @@ textarea:-ms-input-placeholder {
 .stNumberInput label *,
 .stSelectbox label,
 .stSelectbox label *,
+.stMultiSelect label,
+.stMultiSelect label *,
 .stDateInput label,
 .stDateInput label *,
 .stTimeInput label,
@@ -255,8 +334,8 @@ textarea:-ms-input-placeholder {
 .stRadio label *,
 [data-testid="stWidgetLabel"],
 [data-testid="stWidgetLabel"] * {
-    color: var(--sa-ink, #13251D) !important;
-    -webkit-text-fill-color: var(--sa-ink, #13251D) !important;
+    color: #1F2937 !important;
+    -webkit-text-fill-color: #1F2937 !important;
     opacity: 1 !important;
 }
 
@@ -268,28 +347,43 @@ ul[data-baseweb="menu"],
 [data-testid="stSelectboxVirtualDropdown"],
 [data-testid="stTimeInputVirtualDropdown"],
 [data-testid="stMultiSelectVirtualDropdown"] {
-    background-color: var(--sa-white, #FFFFFF) !important;
-    color: var(--sa-ink, #13251D) !important;
-    -webkit-text-fill-color: var(--sa-ink, #13251D) !important;
+    background-color: #FFFFFF !important;
+    color: #1F2937 !important;
+    -webkit-text-fill-color: #1F2937 !important;
     opacity: 1 !important;
-    color-scheme: light;
+    filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    text-shadow: none !important;
+    color-scheme: light !important;
 }
 [data-baseweb="menu"] li,
 [data-baseweb="menu"] li *,
 [role="option"],
 [role="option"] *,
 li[role="option"],
-li[role="option"] * {
-    color: var(--sa-ink, #13251D) !important;
-    -webkit-text-fill-color: var(--sa-ink, #13251D) !important;
+li[role="option"] *,
+select option {
+    color: #1F2937 !important;
+    -webkit-text-fill-color: #1F2937 !important;
     opacity: 1 !important;
+    filter: none !important;
+    text-shadow: none !important;
+    -webkit-text-stroke: 0 !important;
+    letter-spacing: normal !important;
+    word-spacing: normal !important;
 }
 [data-baseweb="menu"] li[role="option"][aria-selected="true"],
 [data-baseweb="menu"] li[role="option"][aria-selected="true"] *,
 [role="option"][aria-selected="true"],
 [role="option"][aria-selected="true"] * {
-    color: var(--sa-ink, #13251D) !important;
-    -webkit-text-fill-color: var(--sa-ink, #13251D) !important;
+    color: #1F2937 !important;
+    -webkit-text-fill-color: #1F2937 !important;
+}
+select option {
+    background-color: #FFFFFF !important;
+    color: #1F2937 !important;
+    -webkit-text-fill-color: #1F2937 !important;
 }
 [data-baseweb="menu"] li[role="option"][aria-selected="true"],
 [role="option"][aria-selected="true"] {
@@ -306,16 +400,21 @@ li[role="option"] * {
 [data-baseweb="calendar"] button *,
 [data-baseweb="calendar"] [alt],
 [data-baseweb="calendar"] [alt] * {
-    color: var(--sa-ink, #13251D) !important;
-    -webkit-text-fill-color: var(--sa-ink, #13251D) !important;
+    color: #1F2937 !important;
+    -webkit-text-fill-color: #1F2937 !important;
     opacity: 1 !important;
+    filter: none !important;
+    text-shadow: none !important;
+    -webkit-text-stroke: 0 !important;
 }
 [data-baseweb="calendar"] {
-    background-color: var(--sa-white, #FFFFFF) !important;
-    color-scheme: light;
+    background-color: #FFFFFF !important;
+    color-scheme: light !important;
+    filter: none !important;
+    backdrop-filter: none !important;
 }
 [data-baseweb="calendar"] [role="presentation"]:has([alt="Sunday"]) {
-    background-color: var(--sa-white, #FFFFFF) !important;
+    background-color: #FFFFFF !important;
 }
 [data-baseweb="calendar"] [role="gridcell"][aria-disabled="true"],
 [data-baseweb="calendar"] [role="gridcell"][aria-disabled="true"] *,
@@ -332,7 +431,7 @@ li[role="option"] * {
 [data-baseweb="menu"] svg path,
 div[data-baseweb="popover"] svg,
 div[data-baseweb="popover"] svg path {
-    color: var(--sa-ink, #13251D);
+    color: #1F2937;
     fill: currentColor !important;
 }
 /* Original field sizing/radius remains intact. */
